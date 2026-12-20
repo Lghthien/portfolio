@@ -115,6 +115,10 @@ const PortfolioDB = (() => {
   const updateSchoolProject = (id, d) => _updateItem('school-projects', 'schoolProjects', id, d);
   const deleteSchoolProject = (id) => _deleteItem('school-projects', 'schoolProjects', id);
 
+  const createAward = (d) => _createItem('awards', 'awards', d);
+  const updateAward = (id, d) => _updateItem('awards', 'awards', id, d);
+  const deleteAward = (id) => _deleteItem('awards', 'awards', id);
+
   /**
    * Reset portfolio to server-side defaults.
    */
@@ -179,6 +183,7 @@ const PortfolioDB = (() => {
     _renderExperience(data.experience);
     _renderProjects(data.projects);
     _renderSchoolProjects(data.schoolProjects);
+    _renderAwards(data.awards || []);
     _renderContact(data.hero);
   }
 
@@ -264,7 +269,9 @@ const PortfolioDB = (() => {
         <div class="proj-name">${p.name}</div>
         <div class="proj-desc">${p.desc}</div>
         <div class="tags" style="margin-bottom:14px;">${p.tags.map(t => `<span class="tag ${t.color || ''}">${t.label}</span>`).join('')}</div>
-        <div class="proj-footer"><a href="${p.github}" target="_blank" class="proj-gh">↗ View on GitHub</a></div>
+        <div class="proj-footer">${p.github
+          ? `<a href="${p.github}" target="_blank" class="proj-gh">↗ View on GitHub</a>`
+          : `<span class="proj-private">🔒 Source not public</span>`}</div>
       </div>`).join('');
   }
 
@@ -281,6 +288,23 @@ const PortfolioDB = (() => {
         <div class="school-desc">${p.desc}</div>
         <div class="tags" style="margin-bottom:4px;">${p.tags.map(t => `<span class="tag ${t.color || ''}">${t.label}</span>`).join('')}</div>
         <div class="school-footer"><a href="${p.github}" target="_blank" class="school-gh">↗ ${p.githubLabel || p.name}</a></div>
+      </div>`).join('');
+  }
+
+  function _renderAwards(awards) {
+    const section = document.querySelector('#awards');
+    const el = document.querySelector('.award-grid');
+    if (!el) return;
+    if (section) section.style.display = awards.length ? '' : 'none';
+    el.innerHTML = awards.map(a => `
+      <div class="school-card">
+        <div class="school-card-header">
+          <span class="school-icon">${a.icon}</span>
+          <span class="school-subject">${a.kind}</span>
+        </div>
+        <div class="school-name">${a.title}</div>
+        <div class="school-desc">${a.desc || ''}</div>
+        ${a.url ? `<div class="school-footer"><a href="${a.url}" target="_blank" class="school-gh">↗ ${a.urlLabel || 'View'}</a></div>` : ''}
       </div>`).join('');
   }
 
@@ -301,6 +325,7 @@ const PortfolioDB = (() => {
     createProject, updateProject, deleteProject,
     createExperience, updateExperience, deleteExperience,
     createSchoolProject, updateSchoolProject, deleteSchoolProject,
+    createAward, updateAward, deleteAward,
     login, logout, isLoggedIn, changePassword,
     render,
     // Sync cache read (for admin.js)

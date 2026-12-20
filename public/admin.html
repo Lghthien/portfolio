@@ -40,6 +40,7 @@
       <button class="nav-item" data-page="experience">    <span class="icon">💼</span> Experience</button>
       <button class="nav-item" data-page="projects">      <span class="icon">🚀</span> Projects</button>
       <button class="nav-item" data-page="school">        <span class="icon">📚</span> School Projects</button>
+      <button class="nav-item" data-page="awards">        <span class="icon">🏆</span> Awards</button>
       <button class="nav-item" data-page="settings">      <span class="icon">⚙️</span> Settings</button>
     </nav>
     <div class="sidebar-footer">
@@ -139,6 +140,14 @@
       <div class="page-desc">Academic project cards.</div>
       <button class="btn btn-secondary" id="add-school-btn" style="margin-bottom:18px;">+ Add School Project</button>
       <div id="school-list"></div>
+    </div>
+
+    <!-- AWARDS -->
+    <div class="page" id="page-awards">
+      <div class="page-title">Awards &amp; Conferences</div>
+      <div class="page-desc">Awards, papers and conference certificates.</div>
+      <button class="btn btn-secondary" id="add-award-btn" style="margin-bottom:18px;">+ Add Award</button>
+      <div id="award-list"></div>
     </div>
 
     <!-- SETTINGS -->
@@ -250,6 +259,32 @@
     <div class="modal-footer">
       <button class="btn btn-secondary" data-close="school-modal">Cancel</button>
       <button class="btn btn-primary" id="save-school-btn">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- AWARD MODAL -->
+<div class="modal-backdrop" id="award-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="award-modal-title">Add Award</h3>
+      <button class="modal-close" data-close="award-modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="row2">
+        <div class="form-group"><label>Icon (emoji)</label><input type="text" id="am-icon" maxlength="4"/></div>
+        <div class="form-group"><label>Type / Event</label><input type="text" id="am-kind" placeholder="Award · 2026, ISET 2026…"/></div>
+      </div>
+      <div class="form-group"><label>Title</label><input type="text" id="am-title"/></div>
+      <div class="form-group"><label>Description</label><textarea id="am-desc" rows="2"></textarea></div>
+      <div class="row2">
+        <div class="form-group"><label>Link URL</label><input type="url" id="am-url" placeholder="https://drive.google.com/…"/></div>
+        <div class="form-group"><label>Link Label</label><input type="text" id="am-label" placeholder="Certificate"/></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-close="award-modal">Cancel</button>
+      <button class="btn btn-primary" id="save-award-btn">Save</button>
     </div>
   </div>
 </div>

@@ -81,6 +81,7 @@ async function loadAllSections() {
   loadExp(d.experience);
   loadProjects(d.projects);
   loadSchool(d.schoolProjects);
+  loadAwards(d.awards || []);
 }
 
 // ── HERO ─────────────────────────────────────────
@@ -421,6 +422,59 @@ async function deleteSchool(id) {
   } catch(e) { toast('❌ Delete failed', true); }
 }
 function editSchool(id) { openSchoolModal(id); }
+
+// ── AWARDS ────────────────────────────────────────
+function loadAwards(awards) {
+  $('award-list').innerHTML = '';
+  awards.forEach(a => {
+    const div = document.createElement('div'); div.className = 'card';
+    div.innerHTML = `
+      <div class="card-header">
+        <div>
+          <div class="card-title">${a.icon} ${a.title}</div>
+          <div class="card-meta">${a.kind}</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-secondary btn-sm" onclick="editAward('${a.id}')">✏️ Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteAward('${a.id}')">🗑</button>
+        </div>
+      </div>`;
+    $('award-list').appendChild(div);
+  });
+}
+$('add-award-btn').onclick = () => openAwardModal(null);
+function openAwardModal(id) {
+  editingId = id;
+  $('award-modal-title').textContent = id ? 'Edit Award' : 'Add Award';
+  if (id) {
+    const a = PortfolioDB.getData().awards.find(x => x.id === id);
+    $('am-icon').value = a.icon; $('am-kind').value = a.kind; $('am-title').value = a.title;
+    $('am-desc').value = a.desc || ''; $('am-url').value = a.url || ''; $('am-label').value = a.urlLabel || '';
+  } else {
+    ['am-kind', 'am-title', 'am-desc', 'am-url'].forEach(f => $(f).value = '');
+    $('am-icon').value = '🏆'; $('am-label').value = 'Certificate';
+  }
+  openModal('award-modal');
+}
+$('save-award-btn').onclick = async () => {
+  const item = { id: editingId || uid(), icon: val('am-icon'), kind: val('am-kind'), title: val('am-title'),
+                 desc: val('am-desc'), url: val('am-url'), urlLabel: val('am-label') };
+  try {
+    const d = PortfolioDB.getData();
+    if (!d.awards) d.awards = [];
+    if (editingId) await PortfolioDB.updateAward(editingId, item);
+    else await PortfolioDB.createAward(item);
+    loadAwards(PortfolioDB.getData().awards); closeModal('award-modal'); toast('✅ Award saved!');
+  } catch(e) { toast('❌ Save failed: ' + e.message, true); }
+};
+async function deleteAward(id) {
+  if (!confirm('Delete this award?')) return;
+  try {
+    await PortfolioDB.deleteAward(id);
+    loadAwards(PortfolioDB.getData().awards); toast('🗑 Deleted');
+  } catch(e) { toast('❌ Delete failed', true); }
+}
+function editAward(id) { openAwardModal(id); }
 
 // ── SETTINGS ──────────────────────────────────────
 $('change-pass-btn').onclick = async () => {
