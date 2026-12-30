@@ -203,12 +203,14 @@ const PortfolioDB = (() => {
 
     const avatar = document.querySelector('.avatar img');
     if (avatar) {
+      const fallback = 'images/image.jpg';
       avatar.onerror = () => {
-        if (avatar.src !== `${window.location.origin}/images/image.jpg`) {
-          avatar.src = '/images/image.jpg';
+        if (!avatar.src.endsWith('/images/image.jpg')) {
+          avatar.src = fallback;
         }
       };
-      avatar.src = h.avatar || '/images/image.jpg';
+      const avatarPath = h.avatar || fallback;
+      avatar.src = avatarPath.startsWith('/') ? avatarPath.slice(1) : avatarPath;
     }
 
     const badge = document.querySelector('.nav-badge');

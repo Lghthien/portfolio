@@ -16,7 +16,7 @@ module.exports = {
     "email": "lghthien@gmail.com",
     "github": "https://github.com/Lghthien",
     "phone": "+84398860701",
-    "avatar": "/images/image.jpg",
+    "avatar": "images/image.jpg",
     "openToWork": true
   },
   "stats": [
