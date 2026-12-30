@@ -202,7 +202,14 @@ const PortfolioDB = (() => {
     setAttr('.btn-ghost', 'href', h.github);
 
     const avatar = document.querySelector('.avatar img');
-    if (avatar) avatar.src = h.avatar;
+    if (avatar) {
+      avatar.onerror = () => {
+        if (avatar.src !== `${window.location.origin}/images/image.jpg`) {
+          avatar.src = '/images/image.jpg';
+        }
+      };
+      avatar.src = h.avatar || '/images/image.jpg';
+    }
 
     const badge = document.querySelector('.nav-badge');
     if (badge) badge.style.display = h.openToWork ? '' : 'none';
